@@ -9,7 +9,7 @@ class StoreKitService: ObservableObject {
     @Published var isLoadingProducts: Bool = false
 
     private let productIds = [
-        "com.check.premium.monthly",
+        "com.check.premium.month",
         "com.check.premium.annual"
     ]
 
@@ -114,7 +114,7 @@ class StoreKitService: ObservableObject {
     }
 
     var monthlyProduct: Product? {
-        products.first { $0.id == "com.check.premium.monthly" }
+        products.first { $0.id == "com.check.premium.month" }
     }
 
     var annualProduct: Product? {

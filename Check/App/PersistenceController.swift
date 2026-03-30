@@ -17,6 +17,10 @@ struct PersistenceController {
             fatalError("Failed to retrieve persistent store description")
         }
 
+        if FileManager.default.ubiquityIdentityToken == nil {
+            description.cloudKitContainerOptions = nil
+        }
+
         description.setOption(true as NSNumber, forKey: NSPersistentHistoryTrackingKey)
         description.setOption(true as NSNumber, forKey: NSPersistentStoreRemoteChangeNotificationPostOptionKey)
 

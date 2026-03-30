@@ -27,7 +27,7 @@
         {
           "adHocOffers" : [],
           "codeOffers" : [],
-          "displayPrice" : "4.99",
+          "displayPrice" : "1.99",
           "familyShareable" : false,
           "groupNumber" : 2,
           "internalID" : "D4E04A06-F915-4BD6-9139-E87F16C08D31",
@@ -39,7 +39,7 @@
               "locale" : "en_US"
             }
           ],
-          "productID" : "com.check.premium.monthly",
+          "productID" : "com.check.premium.month",
           "recurringSubscriptionPeriod" : "P1M",
           "referenceName" : "Premium Monthly",
           "subscriptionGroupID" : "4C72BB4A-E1C8-4A02-9F6F-ED13AA15D91A",
@@ -48,7 +48,7 @@
         {
           "adHocOffers" : [],
           "codeOffers" : [],
-          "displayPrice" : "24.99",
+          "displayPrice" : "19.99",
           "familyShareable" : false,
           "groupNumber" : 1,
           "internalID" : "A65E1DE4-CF80-4B06-8F4D-4C6F1A8E7866",
