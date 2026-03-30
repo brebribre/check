@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 1284px;
+    height: 2778px;
+    background: #FAFAF8;
+    font-family: -apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .promo-header {
+    margin-top: 160px;
+    text-align: center;
+  }
+  .promo-header h1 {
+    font-size: 72px;
+    font-weight: 700;
+    color: #1A2E2A;
+    letter-spacing: -1px;
+    font-family: 'Georgia', 'Times New Roman', serif;
+  }
+  .promo-header p {
+    font-size: 38px;
+    color: #4A5568;
+    margin-top: 16px;
+    font-weight: 400;
+  }
+
+  .phone-frame {
+    margin-top: 80px;
+    width: 820px;
+    height: 1720px;
+    background: #FFFFFF;
+    border-radius: 80px;
+    box-shadow: 0 40px 120px rgba(0,0,0,0.12), 0 8px 30px rgba(0,0,0,0.08);
+    padding: 80px 40px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .notch {
+    width: 200px;
+    height: 50px;
+    background: #1A2E2A;
+    border-radius: 0 0 25px 25px;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  /* Stats bar */
+  .stats-bar {
+    margin-top: 100px;
+    display: flex;
+    background: #F5F5F3;
+    border-radius: 20px;
+    padding: 28px 0;
+  }
+  .stat {
+    flex: 1;
+    text-align: center;
+    border-right: 1px solid #E2E2E0;
+  }
+  .stat:last-child { border-right: none; }
+  .stat-value {
+    font-size: 40px;
+    font-weight: 700;
+    color: #1A2E2A;
+  }
+  .stat-label {
+    font-size: 22px;
+    color: #718096;
+    margin-top: 4px;
+  }
+
+  /* Month header */
+  .month-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 50px;
+    padding: 0 20px;
+  }
+  .month-header h2 {
+    font-size: 42px;
+    font-weight: 600;
+    color: #1A2E2A;
+    font-family: 'Georgia', 'Times New Roman', serif;
+  }
+  .month-nav {
+    font-size: 36px;
+    color: #4A7C6F;
+    font-weight: 600;
+  }
+
+  /* Weekday headers */
+  .weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-top: 30px;
+    padding: 0 10px;
+  }
+  .weekday {
+    text-align: center;
+    font-size: 22px;
+    color: #718096;
+    font-weight: 500;
+    padding: 12px 0;
+  }
+
+  /* Calendar grid */
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    padding: 10px;
+    margin-top: 10px;
+  }
+  .day {
+    width: 86px;
+    height: 86px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 600;
+    color: white;
+    margin: 0 auto;
+  }
+  .day.empty { background: none; }
+  .day.no-entry {
+    background: none;
+    border: 2px solid #E2E2E0;
+    color: #1A2E2A;
+    font-weight: 400;
+  }
+  .day.future {
+    background: none;
+    border: 2px solid #E2E2E0;
+    color: #CBD5E0;
+    font-weight: 400;
+  }
+  .day.today {
+    background: none;
+    border: 3px solid #4A7C6F;
+    color: #1A2E2A;
+    font-weight: 600;
+  }
+  .mood1 { background: #E57373; }
+  .mood2 { background: #FFB74D; }
+  .mood3 { background: #90A4AE; }
+  .mood4 { background: #81C784; }
+  .mood5 { background: #4A7C6F; }
+
+  .bottom-badge {
+    margin-top: auto;
+    margin-bottom: 100px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    align-self: center;
+  }
+  .bottom-badge .dot {
+    width: 28px;
+    height: 28px;
+    background: #4A7C6F;
+    border-radius: 50%;
+  }
+  .bottom-badge span {
+    font-size: 36px;
+    font-weight: 600;
+    color: #4A7C6F;
+    font-family: 'Georgia', 'Times New Roman', serif;
+  }
+</style>
+</head>
+<body>
+  <div class="promo-header">
+    <h1>See your patterns emerge.</h1>
+    <p>Every day a colour. Every month a story.</p>
+  </div>
+
+  <div class="phone-frame">
+    <div class="notch"></div>
+
+    <div class="stats-bar">
+      <div class="stat">
+        <div class="stat-value">3.8</div>
+        <div class="stat-label">This week</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">14</div>
+        <div class="stat-label">Day streak</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">87%</div>
+        <div class="stat-label">This month</div>
+      </div>
+    </div>
+
+    <div class="month-header">
+      <span class="month-nav">&#x276E;</span>
+      <h2>March 2026</h2>
+      <span class="month-nav">&#x276F;</span>
+    </div>
+
+    <div class="weekdays">
+      <div class="weekday">Mon</div>
+      <div class="weekday">Tue</div>
+      <div class="weekday">Wed</div>
+      <div class="weekday">Thu</div>
+      <div class="weekday">Fri</div>
+      <div class="weekday">Sat</div>
+      <div class="weekday">Sun</div>
+    </div>
+
+    <div class="calendar-grid">
+      <!-- Row 1: March starts on Sunday (6 empty) -->
+      <div class="day empty"></div>
+      <div class="day empty"></div>
+      <div class="day empty"></div>
+      <div class="day empty"></div>
+      <div class="day empty"></div>
+      <div class="day empty"></div>
+      <div class="day mood4">1</div>
+      <!-- Row 2 -->
+      <div class="day mood5">2</div>
+      <div class="day mood3">3</div>
+      <div class="day mood4">4</div>
+      <div class="day mood2">5</div>
+      <div class="day mood4">6</div>
+      <div class="day mood5">7</div>
+      <div class="day mood5">8</div>
+      <!-- Row 3 -->
+      <div class="day mood4">9</div>
+      <div class="day mood3">10</div>
+      <div class="day mood1">11</div>
+      <div class="day mood3">12</div>
+      <div class="day mood4">13</div>
+      <div class="day mood5">14</div>
+      <div class="day mood4">15</div>
+      <!-- Row 4 -->
+      <div class="day mood5">16</div>
+      <div class="day mood4">17</div>
+      <div class="day mood5">18</div>
+      <div class="day mood3">19</div>
+      <div class="day mood4">20</div>
+      <div class="day mood5">21</div>
+      <div class="day mood4">22</div>
+      <!-- Row 5 -->
+      <div class="day mood5">23</div>
+      <div class="day mood4">24</div>
+      <div class="day mood5">25</div>
+      <div class="day mood4">26</div>
+      <div class="day mood3">27</div>
+      <div class="day mood5">28</div>
+      <div class="day mood4">29</div>
+      <!-- Row 6 -->
+      <div class="day today">30</div>
+      <div class="day future">31</div>
+      <div class="day empty"></div>
+      <div class="day empty"></div>
+      <div class="day empty"></div>
+      <div class="day empty"></div>
+      <div class="day empty"></div>
+    </div>
+  </div>
+
+  <div class="bottom-badge">
+    <div class="dot"></div>
+    <span>Thymia</span>
+  </div>
+</body>
+</html>

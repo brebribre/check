@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 1284px;
+    height: 2778px;
+    background: #FAFAF8;
+    font-family: -apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .promo-header {
+    margin-top: 160px;
+    text-align: center;
+  }
+  .promo-header h1 {
+    font-size: 72px;
+    font-weight: 700;
+    color: #1A2E2A;
+    letter-spacing: -1px;
+    font-family: 'Georgia', 'Times New Roman', serif;
+  }
+  .promo-header p {
+    font-size: 38px;
+    color: #4A5568;
+    margin-top: 16px;
+    font-weight: 400;
+  }
+
+  .phone-frame {
+    margin-top: 80px;
+    width: 820px;
+    height: 1720px;
+    background: #FFFFFF;
+    border-radius: 80px;
+    box-shadow: 0 40px 120px rgba(0,0,0,0.12), 0 8px 30px rgba(0,0,0,0.08);
+    padding: 80px 50px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .notch {
+    width: 200px;
+    height: 50px;
+    background: #1A2E2A;
+    border-radius: 0 0 25px 25px;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .screen-title {
+    margin-top: 100px;
+    font-size: 36px;
+    font-weight: 600;
+    color: #1A2E2A;
+    text-align: center;
+  }
+
+  /* Best Day Chart */
+  .section {
+    margin-top: 50px;
+    padding: 0 10px;
+  }
+  .section-title {
+    font-size: 28px;
+    font-weight: 600;
+    color: #1A2E2A;
+    margin-bottom: 24px;
+  }
+
+  .bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    height: 240px;
+    padding-bottom: 10px;
+  }
+  .bar-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    height: 100%;
+    justify-content: flex-end;
+  }
+  .bar {
+    width: 60px;
+    border-radius: 12px 12px 0 0;
+    min-height: 10px;
+  }
+  .bar-label {
+    font-size: 22px;
+    color: #718096;
+    font-weight: 500;
+  }
+  .bar-value {
+    font-size: 20px;
+    color: #1A2E2A;
+    font-weight: 600;
+  }
+
+  /* Monthly Trend */
+  .trend-chart {
+    margin-top: 20px;
+    position: relative;
+    height: 220px;
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    padding: 0 10px;
+  }
+  .trend-svg {
+    width: 100%;
+    height: 200px;
+  }
+
+  /* Insights */
+  .insight-card {
+    background: #EAF2EF;
+    border-radius: 20px;
+    padding: 30px 34px;
+    margin-top: 20px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .insight-icon {
+    font-size: 36px;
+    flex-shrink: 0;
+  }
+  .insight-text {
+    font-size: 28px;
+    color: #1A2E2A;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+
+  /* Word Cloud */
+  .word-cloud {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    padding: 0 20px;
+  }
+  .word {
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-weight: 600;
+  }
+  .word.large { font-size: 32px; background: #4A7C6F; color: white; }
+  .word.medium { font-size: 26px; background: #D0E8E2; color: #1A2E2A; }
+  .word.small { font-size: 22px; background: #EAF2EF; color: #4A5568; }
+
+  .bottom-badge {
+    margin-top: auto;
+    margin-bottom: 100px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    align-self: center;
+  }
+  .bottom-badge .dot {
+    width: 28px;
+    height: 28px;
+    background: #4A7C6F;
+    border-radius: 50%;
+  }
+  .bottom-badge span {
+    font-size: 36px;
+    font-weight: 600;
+    color: #4A7C6F;
+    font-family: 'Georgia', 'Times New Roman', serif;
+  }
+</style>
+</head>
+<body>
+  <div class="promo-header">
+    <h1>Discover what drives you.</h1>
+    <p>Insights that surprise and reveal.</p>
+  </div>
+
+  <div class="phone-frame">
+    <div class="notch"></div>
+
+    <div class="screen-title">Insights</div>
+
+    <!-- Best Day of Week -->
+    <div class="section">
+      <div class="section-title">Best Day of Week</div>
+      <div class="bar-chart">
+        <div class="bar-col">
+          <div class="bar-value">3.2</div>
+          <div class="bar" style="height: 55%; background: #90A4AE;"></div>
+          <div class="bar-label">Mon</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-value">3.5</div>
+          <div class="bar" style="height: 62%; background: #90A4AE;"></div>
+          <div class="bar-label">Tue</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-value">3.8</div>
+          <div class="bar" style="height: 70%; background: #81C784;"></div>
+          <div class="bar-label">Wed</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-value">3.4</div>
+          <div class="bar" style="height: 60%; background: #90A4AE;"></div>
+          <div class="bar-label">Thu</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-value">4.2</div>
+          <div class="bar" style="height: 82%; background: #4A7C6F;"></div>
+          <div class="bar-label">Fri</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-value">4.5</div>
+          <div class="bar" style="height: 90%; background: #4A7C6F;"></div>
+          <div class="bar-label">Sat</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-value">4.0</div>
+          <div class="bar" style="height: 78%; background: #81C784;"></div>
+          <div class="bar-label">Sun</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Monthly Trend -->
+    <div class="section">
+      <div class="section-title">Monthly Trend</div>
+      <svg class="trend-svg" viewBox="0 0 700 200">
+        <defs>
+          <linearGradient id="grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#4A7C6F;stop-opacity:0.3" />
+            <stop offset="100%" style="stop-color:#4A7C6F;stop-opacity:0.02" />
+          </linearGradient>
+        </defs>
+        <!-- Fill area -->
+        <path d="M0,140 C50,130 100,150 150,120 C200,90 250,100 300,80 C350,60 400,70 450,50 C500,40 550,55 600,30 C630,20 660,25 700,15 L700,200 L0,200 Z" fill="url(#grad)" />
+        <!-- Line -->
+        <path d="M0,140 C50,130 100,150 150,120 C200,90 250,100 300,80 C350,60 400,70 450,50 C500,40 550,55 600,30 C630,20 660,25 700,15" fill="none" stroke="#4A7C6F" stroke-width="5" stroke-linecap="round" />
+        <!-- Dots -->
+        <circle cx="0" cy="140" r="8" fill="#4A7C6F" />
+        <circle cx="117" cy="135" r="8" fill="#4A7C6F" />
+        <circle cx="233" cy="105" r="8" fill="#4A7C6F" />
+        <circle cx="350" cy="75" r="8" fill="#4A7C6F" />
+        <circle cx="467" cy="50" r="8" fill="#4A7C6F" />
+        <circle cx="583" cy="35" r="8" fill="#4A7C6F" />
+        <circle cx="700" cy="15" r="8" fill="#4A7C6F" />
+        <!-- Labels -->
+        <text x="0" y="195" font-size="20" fill="#718096" font-family="-apple-system, sans-serif">Sep</text>
+        <text x="100" y="195" font-size="20" fill="#718096" font-family="-apple-system, sans-serif">Oct</text>
+        <text x="210" y="195" font-size="20" fill="#718096" font-family="-apple-system, sans-serif">Nov</text>
+        <text x="327" y="195" font-size="20" fill="#718096" font-family="-apple-system, sans-serif">Dec</text>
+        <text x="447" y="195" font-size="20" fill="#718096" font-family="-apple-system, sans-serif">Jan</text>
+        <text x="560" y="195" font-size="20" fill="#718096" font-family="-apple-system, sans-serif">Feb</text>
+        <text x="670" y="195" font-size="20" fill="#718096" font-family="-apple-system, sans-serif">Mar</text>
+      </svg>
+    </div>
+
+    <!-- Pattern Insight -->
+    <div class="section">
+      <div class="section-title">Your Patterns</div>
+      <div class="insight-card">
+        <div class="insight-icon">&#x2197;&#xFE0F;</div>
+        <div class="insight-text">Your mood has been trending upward this month. You tend to end the week stronger than you start it.</div>
+      </div>
+    </div>
+
+    <!-- Word Cloud -->
+    <div class="section">
+      <div class="section-title">Most Used Words</div>
+      <div class="word-cloud">
+        <span class="word large">friends</span>
+        <span class="word medium">walk</span>
+        <span class="word large">work</span>
+        <span class="word small">coffee</span>
+        <span class="word medium">exercise</span>
+        <span class="word small">tired</span>
+        <span class="word medium">happy</span>
+        <span class="word small">sleep</span>
+        <span class="word large">family</span>
+        <span class="word small">lunch</span>
+        <span class="word medium">music</span>
+        <span class="word small">calm</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-badge">
+    <div class="dot"></div>
+    <span>Thymia</span>
+  </div>
+</body>
+</html>

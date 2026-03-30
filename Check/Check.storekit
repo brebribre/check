@@ -1,0 +1,76 @@
+{
+  "identifier" : "B7D175CC-694E-47D4-81AD-11763714A6FF",
+  "nonRenewingSubscriptions" : [],
+  "products" : [],
+  "settings" : {
+    "_applicationInternalID" : "6F3F2A4D-6CA0-430F-9A3B-5E5E6A4F62F2",
+    "_askToBuyEnabled" : false,
+    "_billingGracePeriodEnabled" : false,
+    "_disableDialogs" : false,
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_timeRate" : 0
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "4C72BB4A-E1C8-4A02-9F6F-ED13AA15D91A",
+      "localizations" : [
+        {
+          "description" : "Premium subscription plans",
+          "displayName" : "Check Premium",
+          "locale" : "en_US"
+        }
+      ],
+      "name" : "Check Premium",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "4.99",
+          "familyShareable" : false,
+          "groupNumber" : 2,
+          "internalID" : "D4E04A06-F915-4BD6-9139-E87F16C08D31",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Monthly premium access",
+              "displayName" : "Check Premium Monthly",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "com.check.premium.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Premium Monthly",
+          "subscriptionGroupID" : "4C72BB4A-E1C8-4A02-9F6F-ED13AA15D91A",
+          "type" : "RecurringSubscription"
+        },
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "24.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "A65E1DE4-CF80-4B06-8F4D-4C6F1A8E7866",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Annual premium access",
+              "displayName" : "Check Premium Annual",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "com.check.premium.annual",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Premium Annual",
+          "subscriptionGroupID" : "4C72BB4A-E1C8-4A02-9F6F-ED13AA15D91A",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}
