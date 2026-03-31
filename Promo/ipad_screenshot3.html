@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 2064px;
+    height: 2752px;
+    background: #FAFAF8;
+    font-family: -apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .promo-header {
+    margin-top: 180px;
+    text-align: center;
+  }
+  .promo-header h1 {
+    font-size: 96px;
+    font-weight: 700;
+    color: #1A2E2A;
+    letter-spacing: -1.5px;
+    font-family: 'Georgia', 'Times New Roman', serif;
+  }
+  .promo-header p {
+    font-size: 48px;
+    color: #4A5568;
+    margin-top: 20px;
+    font-weight: 400;
+  }
+
+  .phone-frame {
+    margin-top: 100px;
+    width: 1050px;
+    height: 1900px;
+    background: #FFFFFF;
+    border-radius: 90px;
+    box-shadow: 0 50px 140px rgba(0,0,0,0.12), 0 10px 40px rgba(0,0,0,0.08);
+    padding: 90px 60px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .notch {
+    width: 220px;
+    height: 55px;
+    background: #1A2E2A;
+    border-radius: 0 0 28px 28px;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .screen-title {
+    margin-top: 110px;
+    font-size: 42px;
+    font-weight: 600;
+    color: #1A2E2A;
+    text-align: center;
+  }
+
+  /* Best Day Chart */
+  .section {
+    margin-top: 55px;
+    padding: 0 16px;
+  }
+  .section-title {
+    font-size: 32px;
+    font-weight: 600;
+    color: #1A2E2A;
+    margin-bottom: 28px;
+  }
+
+  .bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 24px;
+    height: 270px;
+    padding-bottom: 12px;
+  }
+  .bar-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    height: 100%;
+    justify-content: flex-end;
+  }
+  .bar {
+    width: 70px;
+    border-radius: 14px 14px 0 0;
+    min-height: 12px;
+  }
+  .bar-label {
+    font-size: 26px;
+    color: #718096;
+    font-weight: 500;
+  }
+  .bar-value {
+    font-size: 24px;
+    color: #1A2E2A;
+    font-weight: 600;
+  }
+
+  /* Monthly Trend */
+  .trend-svg {
+    width: 100%;
+    height: 220px;
+    margin-top: 20px;
+  }
+
+  /* Insights */
+  .insight-card {
+    background: #EAF2EF;
+    border-radius: 24px;
+    padding: 34px 38px;
+    margin-top: 24px;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+  .insight-icon {
+    font-size: 42px;
+    flex-shrink: 0;
+  }
+  .insight-text {
+    font-size: 32px;
+    color: #1A2E2A;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+
+  /* Word Cloud */
+  .word-cloud {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    padding: 0 24px;
+  }
+  .word {
+    padding: 12px 26px;
+    border-radius: 34px;
+    font-weight: 600;
+  }
+  .word.large { font-size: 36px; background: #4A7C6F; color: white; }
+  .word.medium { font-size: 30px; background: #D0E8E2; color: #1A2E2A; }
+  .word.small { font-size: 26px; background: #EAF2EF; color: #4A5568; }
+</style>
+</head>
+<body>
+  <div class="promo-header">
+    <h1>Discover what drives you.</h1>
+    <p>Insights that surprise and reveal.</p>
+  </div>
+
+  <div class="phone-frame">
+    <div class="notch"></div>
+
+    <div class="screen-title">Insights</div>
+
+    <!-- Best Day of Week -->
+    <div class="section">
+      <div class="section-title">Best Day of Week</div>
+      <div class="bar-chart">
+        <div class="bar-col">
+          <div class="bar-value">3.2</div>
+          <div class="bar" style="height: 55%; background: #90A4AE;"></div>
+          <div class="bar-label">Mon</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-value">3.5</div>
+          <div class="bar" style="height: 62%; background: #90A4AE;"></div>
+          <div class="bar-label">Tue</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-value">3.8</div>
+          <div class="bar" style="height: 70%; background: #81C784;"></div>
+          <div class="bar-label">Wed</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-value">3.4</div>
+          <div class="bar" style="height: 60%; background: #90A4AE;"></div>
+          <div class="bar-label">Thu</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-value">4.2</div>
+          <div class="bar" style="height: 82%; background: #4A7C6F;"></div>
+          <div class="bar-label">Fri</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-value">4.5</div>
+          <div class="bar" style="height: 90%; background: #4A7C6F;"></div>
+          <div class="bar-label">Sat</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-value">4.0</div>
+          <div class="bar" style="height: 78%; background: #81C784;"></div>
+          <div class="bar-label">Sun</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Monthly Trend -->
+    <div class="section">
+      <div class="section-title">Monthly Trend</div>
+      <svg class="trend-svg" viewBox="0 0 700 200">
+        <defs>
+          <linearGradient id="grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#4A7C6F;stop-opacity:0.3" />
+            <stop offset="100%" style="stop-color:#4A7C6F;stop-opacity:0.02" />
+          </linearGradient>
+        </defs>
+        <path d="M0,140 C50,130 100,150 150,120 C200,90 250,100 300,80 C350,60 400,70 450,50 C500,40 550,55 600,30 C630,20 660,25 700,15 L700,200 L0,200 Z" fill="url(#grad)" />
+        <path d="M0,140 C50,130 100,150 150,120 C200,90 250,100 300,80 C350,60 400,70 450,50 C500,40 550,55 600,30 C630,20 660,25 700,15" fill="none" stroke="#4A7C6F" stroke-width="5" stroke-linecap="round" />
+        <circle cx="0" cy="140" r="8" fill="#4A7C6F" />
+        <circle cx="117" cy="135" r="8" fill="#4A7C6F" />
+        <circle cx="233" cy="105" r="8" fill="#4A7C6F" />
+        <circle cx="350" cy="75" r="8" fill="#4A7C6F" />
+        <circle cx="467" cy="50" r="8" fill="#4A7C6F" />
+        <circle cx="583" cy="35" r="8" fill="#4A7C6F" />
+        <circle cx="700" cy="15" r="8" fill="#4A7C6F" />
+        <text x="0" y="195" font-size="20" fill="#718096" font-family="-apple-system, sans-serif">Sep</text>
+        <text x="100" y="195" font-size="20" fill="#718096" font-family="-apple-system, sans-serif">Oct</text>
+        <text x="210" y="195" font-size="20" fill="#718096" font-family="-apple-system, sans-serif">Nov</text>
+        <text x="327" y="195" font-size="20" fill="#718096" font-family="-apple-system, sans-serif">Dec</text>
+        <text x="447" y="195" font-size="20" fill="#718096" font-family="-apple-system, sans-serif">Jan</text>
+        <text x="560" y="195" font-size="20" fill="#718096" font-family="-apple-system, sans-serif">Feb</text>
+        <text x="670" y="195" font-size="20" fill="#718096" font-family="-apple-system, sans-serif">Mar</text>
+      </svg>
+    </div>
+
+    <!-- Pattern Insight -->
+    <div class="section">
+      <div class="section-title">Your Patterns</div>
+      <div class="insight-card">
+        <div class="insight-icon">&#x2197;&#xFE0F;</div>
+        <div class="insight-text">Your mood has been trending upward this month. You tend to end the week stronger than you start it.</div>
+      </div>
+    </div>
+
+    <!-- Word Cloud -->
+    <div class="section">
+      <div class="section-title">Most Used Words</div>
+      <div class="word-cloud">
+        <span class="word large">friends</span>
+        <span class="word medium">walk</span>
+        <span class="word large">work</span>
+        <span class="word small">coffee</span>
+        <span class="word medium">exercise</span>
+        <span class="word small">tired</span>
+        <span class="word medium">happy</span>
+        <span class="word small">sleep</span>
+        <span class="word large">family</span>
+        <span class="word small">lunch</span>
+        <span class="word medium">music</span>
+        <span class="word small">calm</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

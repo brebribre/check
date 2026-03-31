@@ -6,9 +6,10 @@ extension MoodEntry {
         in context: NSManagedObjectContext,
         score: Int16,
         note: String? = nil,
-        tags: [String]? = nil
+        tags: [String]? = nil,
+        for date: Date = Date()
     ) -> MoodEntry {
-        let normalizedDate = Calendar.current.startOfDay(for: Date())
+        let normalizedDate = Calendar.current.startOfDay(for: date)
 
         // Check for existing entry on this day
         if let existing = fetchEntry(for: normalizedDate, in: context) {

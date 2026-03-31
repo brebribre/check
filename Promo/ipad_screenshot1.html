@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 2064px;
+    height: 2752px;
+    background: #FAFAF8;
+    font-family: -apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .promo-header {
+    margin-top: 180px;
+    text-align: center;
+  }
+  .promo-header h1 {
+    font-size: 96px;
+    font-weight: 700;
+    color: #1A2E2A;
+    letter-spacing: -1.5px;
+    font-family: 'Georgia', 'Times New Roman', serif;
+  }
+  .promo-header p {
+    font-size: 48px;
+    color: #4A5568;
+    margin-top: 20px;
+    font-weight: 400;
+  }
+
+  .phone-frame {
+    margin-top: 100px;
+    width: 1050px;
+    height: 1900px;
+    background: #FFFFFF;
+    border-radius: 90px;
+    box-shadow: 0 50px 140px rgba(0,0,0,0.12), 0 10px 40px rgba(0,0,0,0.08);
+    padding: 90px 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .notch {
+    width: 220px;
+    height: 55px;
+    background: #1A2E2A;
+    border-radius: 0 0 28px 28px;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .greeting {
+    margin-top: 200px;
+    font-size: 62px;
+    font-weight: 600;
+    color: #1A2E2A;
+    text-align: center;
+    line-height: 1.3;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    padding: 0 40px;
+  }
+
+  .emoji-row {
+    display: flex;
+    gap: 50px;
+    margin-top: 120px;
+    align-items: center;
+  }
+  .emoji-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+  .emoji {
+    font-size: 82px;
+    opacity: 0.4;
+  }
+  .emoji.selected {
+    font-size: 110px;
+    opacity: 1;
+  }
+  .emoji-label {
+    font-size: 28px;
+    color: #718096;
+    font-weight: 500;
+  }
+  .emoji-label.selected {
+    color: #4A7C6F;
+    font-weight: 600;
+    font-size: 32px;
+  }
+
+  .note-field {
+    margin-top: 100px;
+    width: 800px;
+    padding: 42px;
+    background: #F5F5F3;
+    border-radius: 24px;
+    font-size: 36px;
+    color: #4A5568;
+    line-height: 1.5;
+  }
+
+  .done-btn {
+    margin-top: 70px;
+    width: 800px;
+    padding: 42px;
+    background: #4A7C6F;
+    border-radius: 24px;
+    text-align: center;
+    color: white;
+    font-size: 38px;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+  <div class="promo-header">
+    <h1>One tap. Once a day.</h1>
+    <p>30 seconds to understand yourself.</p>
+  </div>
+
+  <div class="phone-frame">
+    <div class="notch"></div>
+    <div class="greeting">How was today?</div>
+
+    <div class="emoji-row">
+      <div class="emoji-item">
+        <div class="emoji">&#x1F614;</div>
+        <div class="emoji-label">Rough</div>
+      </div>
+      <div class="emoji-item">
+        <div class="emoji">&#x1F61F;</div>
+        <div class="emoji-label">Low</div>
+      </div>
+      <div class="emoji-item">
+        <div class="emoji">&#x1F610;</div>
+        <div class="emoji-label">Okay</div>
+      </div>
+      <div class="emoji-item">
+        <div class="emoji selected">&#x1F642;</div>
+        <div class="emoji-label selected">Good</div>
+      </div>
+      <div class="emoji-item">
+        <div class="emoji">&#x1F60A;</div>
+        <div class="emoji-label">Great</div>
+      </div>
+    </div>
+
+    <div class="note-field">Had a great lunch with friends today and finished the project early.</div>
+
+    <div class="done-btn">Done</div>
+  </div>
+</body>
+</html>

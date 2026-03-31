@@ -129,6 +129,11 @@ struct InsightsView: View {
                 viewModel.loadData(context: viewContext)
             }
         }
+        .onChange(of: storeKitService.isPremium) { newValue in
+            if newValue {
+                viewModel.loadData(context: viewContext)
+            }
+        }
     }
 
     private func wordFontSize(count: Int) -> CGFloat {
@@ -158,7 +163,7 @@ struct InsightCard<Content: View>: View {
             content
         }
         .padding(20)
-        .background(Color.white)
+        .background(Color.cardBackground)
         .cornerRadius(16)
     }
 }

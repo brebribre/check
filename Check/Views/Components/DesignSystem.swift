@@ -1,20 +1,29 @@
 import SwiftUI
 
-// MARK: - Color Palette
+// MARK: - Adaptive Color Palette
 extension Color {
-    static let sage = Color(hex: "4A7C6F")
-    static let sageFill = Color(hex: "EAF2EF")
-    static let sageLight = Color(hex: "D0E8E2")
-    static let appBackground = Color(hex: "FAFAF8")
-    static let textPrimary = Color(hex: "1A2E2A")
-    static let textSecondary = Color(hex: "4A5568")
-    static let textTertiary = Color(hex: "718096")
+    private static func adaptive(light: String, dark: String) -> Color {
+        Color(UIColor { traits in
+            traits.userInterfaceStyle == .dark ? UIColor(Color(hex: dark)) : UIColor(Color(hex: light))
+        })
+    }
 
-    static let mood1 = Color(hex: "E57373")
-    static let mood2 = Color(hex: "FFB74D")
-    static let mood3 = Color(hex: "90A4AE")
-    static let mood4 = Color(hex: "81C784")
-    static let mood5 = Color(hex: "4A7C6F")
+    static let sage = Color(hex: "4A7C6F")
+    static let sageFill = adaptive(light: "EAF2EF", dark: "1E2E2A")
+    static let sageLight = adaptive(light: "D0E8E2", dark: "243D36")
+    static let appBackground = adaptive(light: "FAFAF8", dark: "121212")
+    static let cardBackground = adaptive(light: "FFFFFF", dark: "1E1E1E")
+    static let textPrimary = adaptive(light: "1A2E2A", dark: "F0F0EC")
+    static let textSecondary = adaptive(light: "4A5568", dark: "A0AEC0")
+    static let textTertiary = adaptive(light: "718096", dark: "6B7A8D")
+
+    static let mood1 = Color(hex: "E05252")
+    static let mood2 = Color(hex: "F0923E")
+    static let mood3 = Color(hex: "F5C842")
+    static let mood4 = Color(hex: "7BC67E")
+    static let mood5 = Color(hex: "3DAA5A")
+
+    static let overlayBackground = adaptive(light: "000000", dark: "FFFFFF")
 
     init(hex: String) {
         let hex = hex.trimmingCharacters(in: CharacterSet.alphanumerics.inverted)

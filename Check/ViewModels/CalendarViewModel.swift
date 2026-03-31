@@ -5,7 +5,9 @@ class CalendarViewModel: ObservableObject {
     @Published var currentMonth: Date = Date()
     @Published var entries: [Date: MoodEntry] = [:]
     @Published var selectedEntry: MoodEntry?
+    @Published var selectedDate: Date?
     @Published var showEntryDetail = false
+    @Published var showNewEntry = false
 
     private let calendar = Calendar.current
 
@@ -95,6 +97,9 @@ class CalendarViewModel: ObservableObject {
         if let entry = entries[normalized] {
             selectedEntry = entry
             showEntryDetail = true
+        } else if !isFuture(date) {
+            selectedDate = normalized
+            showNewEntry = true
         }
     }
 }

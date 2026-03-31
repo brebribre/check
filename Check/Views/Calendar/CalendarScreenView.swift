@@ -82,7 +82,7 @@ struct CalendarScreenView: View {
                                         .foregroundColor(.textSecondary)
                                 }
                                 .padding(24)
-                                .background(Color.white.opacity(0.9))
+                                .background(Color.cardBackground.opacity(0.9))
                                 .cornerRadius(16)
                             }
                         } else {
@@ -115,6 +115,13 @@ struct CalendarScreenView: View {
                     })
                 }
             }
+            .sheet(isPresented: $viewModel.showNewEntry, onDismiss: {
+                viewModel.loadEntries(context: viewContext)
+            }) {
+                if let date = viewModel.selectedDate {
+                    NewEntryForDateView(date: date)
+                }
+            }
         }
         .onAppear {
             viewModel.loadEntries(context: viewContext)
@@ -133,10 +140,6 @@ struct CalendarScreenView: View {
                     ) {
                         viewModel.selectEntry(for: date)
                     }
-                    .animation(
-                        reduceMotion ? .none : .easeInOut(duration: 0.2).delay(Double(index) * 0.02),
-                        value: viewModel.entries.count
-                    )
                 } else {
                     Color.clear
                         .frame(height: 44)
@@ -188,7 +191,7 @@ struct CalendarDayCell: View {
             }
             .frame(height: 44)
         }
-        .disabled(isFuture || entry == nil)
+        .disabled(isFuture)
         .buttonStyle(.plain)
     }
 }
@@ -221,7 +224,7 @@ struct StatsBarView: View {
             )
         }
         .padding(.vertical, 12)
-        .background(Color.white)
+        .background(Color.cardBackground)
         .cornerRadius(12)
     }
 
@@ -250,5 +253,118 @@ struct StatItem: View {
                 .foregroundColor(.textTertiary)
         }
         .frame(maxWidth: .infinity)
+    }
+}
+
+// MARK: - New Entry for Past Date
+struct NewEntryForDateView: View {
+    @Environment(\.managedObjectContext) private var viewContext
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    let date: Date
+
+    @State private var selectedScore: MoodScore?
+    @State private var noteText: String = ""
+
+    private var formattedDate: String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "EEEE, d MMMM yyyy"
+        return formatter.string(from: date)
+    }
+
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                Color.appBackground
+                    .ignoresSafeArea()
+
+                VStack(spacing: 24) {
+                    Text(formattedDate)
+                        .font(.appCaption)
+                        .foregroundColor(.textTertiary)
+                        .padding(.top, 8)
+
+                    Text("How were you feeling?")
+                        .font(.system(.title3, design: .serif, weight: .semibold))
+                        .foregroundColor(.textPrimary)
+
+                    HStack(spacing: 20) {
+                        ForEach(MoodScore.allCases, id: \.rawValue) { mood in
+                            Button {
+                                withAnimation(reduceMotion ? .none : .spring(response: 0.3, dampingFraction: 0.6)) {
+                                    selectedScore = mood
+                                }
+                            } label: {
+                                Text(mood.emoji)
+                                    .font(.system(size: 40))
+                                    .scaleEffect(selectedScore == mood ? 1.3 : 1.0)
+                                    .opacity(selectedScore != nil && selectedScore != mood ? 0.4 : 1.0)
+                            }
+                            .buttonStyle(.plain)
+                            .animation(reduceMotion ? .none : .spring(response: 0.3, dampingFraction: 0.6), value: selectedScore)
+                        }
+                    }
+
+                    if let score = selectedScore {
+                        Text(score.label)
+                            .font(.appBody)
+                            .foregroundColor(score.color)
+                            .transition(.opacity)
+                    }
+
+                    VStack(alignment: .trailing, spacing: 4) {
+                        TextField("What shaped that day? (optional)", text: $noteText, axis: .vertical)
+                            .font(.appBody)
+                            .foregroundColor(.textPrimary)
+                            .padding(16)
+                            .background(Color.cardBackground)
+                            .cornerRadius(12)
+                            .lineLimit(3...6)
+
+                        if noteText.count > 240 {
+                            Text("\(noteText.count)/280")
+                                .font(.appCaption)
+                                .foregroundColor(noteText.count > 280 ? .mood1 : .textTertiary)
+                        }
+                    }
+                    .padding(.horizontal, 24)
+
+                    Spacer()
+
+                    Button(action: save) {
+                        Text("Save")
+                            .font(.system(size: 17, weight: .semibold))
+                            .foregroundColor(.white)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 16)
+                            .background(selectedScore != nil ? Color.sage : Color.textTertiary)
+                            .cornerRadius(14)
+                    }
+                    .disabled(selectedScore == nil || noteText.count > 280)
+                    .padding(.horizontal, 24)
+                    .padding(.bottom, 24)
+                }
+            }
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button("Cancel") { dismiss() }
+                        .foregroundColor(.sage)
+                }
+            }
+        }
+    }
+
+    private func save() {
+        guard let score = selectedScore else { return }
+        _ = MoodEntry.create(
+            in: viewContext,
+            score: score.rawValue,
+            note: noteText.isEmpty ? nil : noteText,
+            for: date
+        )
+        try? viewContext.save()
+        dismiss()
     }
 }

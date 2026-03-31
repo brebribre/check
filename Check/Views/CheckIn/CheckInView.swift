@@ -62,7 +62,7 @@ struct CheckInView: View {
                                 .font(.appBody)
                                 .foregroundColor(.textPrimary)
                                 .padding(16)
-                                .background(Color.white)
+                                .background(Color.cardBackground)
                                 .cornerRadius(12)
                                 .lineLimit(3...6)
 
@@ -169,7 +169,7 @@ struct CheckmarkOverlay: View {
 
     var body: some View {
         ZStack {
-            Color.black.opacity(0.1)
+            Color.overlayBackground.opacity(0.1)
                 .ignoresSafeArea()
 
             Image(systemName: "checkmark.circle.fill")

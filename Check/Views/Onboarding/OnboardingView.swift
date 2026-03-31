@@ -65,8 +65,9 @@ struct OnboardingView: View {
                             .multilineTextAlignment(.center)
 
                         DatePicker("Reminder Time", selection: $selectedTime, displayedComponents: .hourAndMinute)
-                            .datePickerStyle(.wheel)
+                            .datePickerStyle(WheelDatePickerStyle())
                             .labelsHidden()
+                            .frame(maxHeight: 200)
 
                         Spacer()
 

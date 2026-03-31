@@ -46,7 +46,7 @@ struct PaywallView: View {
                                     .foregroundColor(.textSecondary)
                                     .frame(maxWidth: .infinity)
                                     .padding(16)
-                                    .background(Color.white)
+                                    .background(Color.cardBackground)
                                     .cornerRadius(12)
                             } else if storeKitService.products.isEmpty {
                                 VStack(spacing: 12) {
@@ -63,7 +63,7 @@ struct PaywallView: View {
                                 }
                                 .frame(maxWidth: .infinity)
                                 .padding(16)
-                                .background(Color.white)
+                                .background(Color.cardBackground)
                                 .cornerRadius(12)
                             } else {
                                 if let annual = storeKitService.annualProduct {
@@ -243,7 +243,7 @@ struct ProductOptionCard: View {
                     .foregroundColor(.textPrimary)
             }
             .padding(16)
-            .background(isSelected ? Color.sageFill : Color.white)
+            .background(isSelected ? Color.sageFill : Color.cardBackground)
             .cornerRadius(12)
             .overlay(
                 RoundedRectangle(cornerRadius: 12)
