@@ -136,7 +136,7 @@ struct SettingsView: View {
                                 .foregroundColor(.textTertiary)
                         }
 
-                        Link("Privacy Policy", destination: URL(string: "https://example.com/privacy")!)
+                        Link("Privacy Policy", destination: URL(string: "https://gist.github.com/brebribre/df275234a8756ba595057e8ed5badd7c")!)
                             .foregroundColor(.sage)
                     } header: {
                         Text("About")
